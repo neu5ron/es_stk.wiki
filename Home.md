@@ -76,15 +76,15 @@ POST _bulk
 { "index" : { "_index": "es_stk_test"} }
 {"cli": """C:\Users\test\rundll32.exe   -exec       a bypass ^T^e^S^t  """}
 { "index" : { "_index": "es_stk_test"} }
-{"cli_ends_with": """C:\Users\test\rundll32.exe"""}
+{"cli": """C:\Users\test\rundll32.exe"""}
 { "index" : { "_index": "es_stk_test"} }
-{"cli_regular_stars_with": """rundll32.exe   -exec       a bypass ^T^e^S^t  """}
+{"cli": """rundll32.exe   -exec       a bypass ^T^e^S^t  """}
 { "index" : { "_index": "es_stk_test"} }
 {"cli": """C:\Users\test\rundll32.exe $  -exec       a bypass ^T^e^S^t  """}
 { "index" : { "_index": "es_stk_test"} }
-{"cli_ends_with": """C:\Users\test\rundll32.exe $"""}
+{"cli": """C:\Users\test\rundll32.exe $"""}
 { "index" : { "_index": "es_stk_test"} }
-{"cli_regular_stars_with": """rundll32.exe $   -exec       a bypass ^T^e^S^t  """}
+{"cli": """rundll32.exe $   -exec       a bypass ^T^e^S^t  """}
 ```
 
 4. Verify mappings applied
@@ -97,10 +97,10 @@ Make sure to use lucene and not KQL, because with the tests KQL will just cause 
 
 some good examples to test:
 
-- `cli_ends_with.security:*rundll32.exe*\ \$`
+- `cli.security:*rundll32.exe*\ \$`
   
   which returns a single result as expected
 
-- `cli_ends_with.text:"*rundll32.exe*\ \$"`
+- `cli.text:"*rundll32.exe*\ \$"`
 
   which returns 2 results, NOT as expected

@@ -93,7 +93,7 @@ GET /es_stk_test/_mapping
 ```
 
 5. Start searching after creating index pattern in Kibana.
-Make sure to use lucene and not KQL, because with the tests KQL will just cause to many errors with characters.
+Make sure to use lucene and not KQL, because with the tests KQL will just cause too many errors and confusion with characters.
 
 some good examples to test:
 
@@ -101,10 +101,10 @@ some good examples to test:
   
   which returns a single result as expected
 
-![image](https://user-images.githubusercontent.com/6351842/156248428-e354671e-68c7-4ee6-a28f-dd78c48b1696.png)
+![image](https://user-images.githubusercontent.com/6351842/156248892-357eb37a-d2b6-43ee-8a34-04052126f865.png)
 
 - `cli.text:"*rundll32.exe*\ \$"`
 
   which returns 6 results, NOT as expected
 
-![image](https://user-images.githubusercontent.com/6351842/156248356-ae82cf2f-80b5-4631-9fd8-a3e6b6171830.png)
+![image](https://user-images.githubusercontent.com/6351842/156248849-44770c79-038d-4b63-97fc-9feaa7f599e9.png)

@@ -10,10 +10,7 @@ I have tested this match_only_text data type for accuracy and the following are 
 
 ## Results
 If accuracy and case insensitivity is a necessity for your use case within Elastic, then `match_only_text` is not recommended.
-Additionally, if finding special characters are necessary, this data type causes issues.
-
-Searching using the match_only_text datatype is efficient and useful for when doing a case insensitive "contains" like query. However, if there is any need for something like "starts with" or "ends with" or you need to do a contains like query followed by any other characters - then this data type is not useful.
-
+Additionally, if finding special characters are necessary, this data type also does not fit the need.
 
 I have loaded 6 examples of data (you can use later on). I am testing on one of the values which is  `C:\Users\test\rundll32.exe $`
 

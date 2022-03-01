@@ -6,7 +6,7 @@ As of Elastic 7.14 there was a new text data type released called [`match_only_t
 This was referenced in the blog https://www.elastic.co/blog/save-10-percent-disk-space-on-your-logging-datasets-with-match-only-text
 This was supposed to be used as a logging use case for case insensitivity and a sort of "contains" like query.
 
-I have tested this match_only_text data type for accuracy and the following is the results.
+I have tested this match_only_text data type for accuracy and the following are the results.
 
 ## Results
 If accuracy and case insensitivity is a necessity for your use case within Elastic, then `match_only_text` is not recommended.

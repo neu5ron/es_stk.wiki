@@ -101,6 +101,10 @@ some good examples to test:
   
   which returns a single result as expected
 
+![image](https://user-images.githubusercontent.com/6351842/156248428-e354671e-68c7-4ee6-a28f-dd78c48b1696.png)
+
 - `cli.text:"*rundll32.exe*\ \$"`
 
-  which returns 2 results, NOT as expected
+  which returns 6 results, NOT as expected
+
+![image](https://user-images.githubusercontent.com/6351842/156248356-ae82cf2f-80b5-4631-9fd8-a3e6b6171830.png)

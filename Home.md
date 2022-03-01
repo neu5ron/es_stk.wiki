@@ -97,13 +97,13 @@ Make sure to use lucene and not KQL, because with the tests KQL will just cause 
 
 some good examples to test:
 
-- `cli.security:*rundll32.exe*\ \$`
+- `cli.security:*rundll32.exe*\$`
   
   which returns a single result as expected
 
-![image](https://user-images.githubusercontent.com/6351842/156248892-357eb37a-d2b6-43ee-8a34-04052126f865.png)
+![image](https://user-images.githubusercontent.com/6351842/156249067-c3acc9a8-4a13-4a79-828a-0af2ab7aa55a.png)
 
-- `cli.text:"*rundll32.exe*\ \$"`
+- `cli.text:"*rundll32.exe*\$"`
 
   which returns 6 results, NOT as expected
 

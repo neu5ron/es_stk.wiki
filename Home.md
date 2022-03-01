@@ -59,6 +59,12 @@ POST /_template/es_stk_test_template
                 "type": "text",
                 "analyzer": "es_stk_analyzer"
               },
+              "security_new_test": {
+                "type": "text",
+                "analyzer": "es_stk_analyzer",
+                "norms": false,
+                "index_options": "docs"
+              },
               "text": {
                 "type": "match_only_text"
               }
@@ -72,7 +78,7 @@ POST /_template/es_stk_test_template
 ```
 3. Create some test data
 ```
-POST _bulk
+POST /_bulk
 { "index" : { "_index": "es_stk_test"} }
 {"cli": """C:\Users\test\rundll32.exe   -exec       a bypass ^T^e^S^t  """}
 { "index" : { "_index": "es_stk_test"} }
@@ -85,6 +91,10 @@ POST _bulk
 {"cli": """C:\Users\test\rundll32.exe $"""}
 { "index" : { "_index": "es_stk_test"} }
 {"cli": """rundll32.exe $   -exec       a bypass ^T^e^S^t  """}
+{ "index" : { "_index": "es_stk_test"} }
+{"cli": """rund1132.exe $   -exec       a bypass ^T^e^S^t  """}
+{ "index" : { "_index": "es_stk_test"} }
+{"cli": """rund1132.exe $"""}
 ```
 
 4. Verify mappings applied

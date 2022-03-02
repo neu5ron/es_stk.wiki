@@ -1,12 +1,12 @@
 
-# Comparing ES_STK Analyzer to Elastic's match_only_text data type
+# Elastic's match_only_text data type
 
 ## Background
 As of Elastic 7.14 there was a new text data type released called [`match_only_text`](https://www.elastic.co/guide/en/elasticsearch/reference/master/text.html#match-only-text-field-type).
 This was referenced in the blog https://www.elastic.co/blog/save-10-percent-disk-space-on-your-logging-datasets-with-match-only-text
 This was supposed to be used as a logging use case for case insensitivity and a sort of "contains" like query.
 
-I have tested this match_only_text data type for accuracy and the following are the results.
+I have tested the match_only_text data type for accuracy and results are below.
 
 ## Results
 If accuracy and case insensitivity is a necessity for your use case within Elastic, then `match_only_text` is not recommended.
@@ -14,20 +14,17 @@ Additionally, if finding special characters are necessary, this data type also d
 
 I have loaded 6 examples of data (you can use later on). I am testing on one of the values which is  `C:\Users\test\rundll32.exe $`
 
-I expect to find this result using the following logic (in human form) of:
+I expect to find this result using the following logic (in human form):
 - contains `rundll32.exe`
 - followed by a `$`
 
-Which would look like the following query within elastic  
-`*rundll32.exe*$`
-
-After converting this query into an actual elastic query on the fields loaded in the data the query looks like this:  
+After converting this logic into an actual Elastic query the syntax looks like:  
 `cli.text:"*rundll32.exe*\$"`  
 Here all the results from this search. 6 matches when there should be only 1:
 
 ![image](https://user-images.githubusercontent.com/6351842/156248849-44770c79-038d-4b63-97fc-9feaa7f599e9.png)
 
-Note:I used the field `cli` but it can literally any field ECS or not is besides the point. As long as the mappings (match_only_text) are applied.
+Note:I used the field `cli` but it can be any field, whether ECS or not. As long as the mapping of `match_only_text` is applied.
 
 
 Using the custom analyzer within this repo, the following search returns 1 match as we would expect:  
